@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Google 翻譯目標語言搜尋擴充",
+  "version": "1.7.0",
+  "description": "用多語名稱或代碼搜尋 Google 翻譯語言，支援拼字建議與快捷鍵。",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "open-source-picker": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "開啟原文語言搜尋"
+    },
+    "open-target-picker": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "開啟譯文語言搜尋"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://translate.google.com/*"],
+      "js": ["english-names.js", "spanish-names.js", "additional-language-names.js", "content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}

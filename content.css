@@ -1,0 +1,72 @@
+[data-gt-english-results] > [role="listbox"] {
+  display: none !important;
+}
+
+.gt-english-language-results {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.5rem;
+  overflow: auto;
+  padding: 0.75rem 1rem 1rem;
+  background: Canvas;
+  color: CanvasText;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 0 0 0.5rem 0.5rem;
+  box-shadow: 0 2px 4px #0003;
+}
+
+.gt-english-language-results > button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.55em;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 0.625rem;
+}
+
+.gt-english-language-results > button:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.gt-english-language-results > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.gt-english-language-results > button > span {
+  font-size: 0.875em;
+}
+
+.gt-english-language-results > button > .gt-language-name {
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.gt-language-code {
+  margin-inline-start: auto;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.gt-matched-name {
+  flex-basis: 100%;
+  font-weight: 500;
+}
+
+.gt-suggestions-heading {
+  grid-column: 1 / -1;
+  padding-block: 0.25rem;
+  font-size: 0.875em;
+  font-weight: 600;
+}
