@@ -16,6 +16,8 @@
 
 ## 在 Chrome 安裝
 
+擴充套件僅支援 `https://translate.google.com/`。如果目前開的是 `translate.google.com.tw`，請改用 [Google 翻譯 .com 站（繁體中文）](https://translate.google.com/?hl=zh-TW)。
+
 1. 若下載的是 ZIP，先將檔案解壓縮。
 2. 在 Chrome 網址列輸入 `chrome://extensions/`。
 3. 開啟「開發人員模式」，點選「載入未封裝項目」。
