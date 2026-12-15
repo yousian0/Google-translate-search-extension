@@ -60,6 +60,7 @@
   const pickers = new WeakMap();
   let activePicker;
   let frame = 0;
+  let pickerSwitchTimer;
 
   function normalize(text) {
     return text.normalize('NFKD').toLowerCase()
@@ -377,13 +378,27 @@
     const toggle = [...document.querySelectorAll(picker.toggle)]
       .find(button => button.getClientRects().length && getComputedStyle(button).visibility === 'visible');
     if (!toggle || toggle.disabled) return;
-    if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+    clearTimeout(pickerSwitchTimer);
+    const shouldOpen = toggle.getAttribute('aria-expanded') !== 'true';
+    const otherPickerOpen = shouldOpen && [...document.querySelectorAll(languageToggle)]
+      .some(button => button.getAttribute('aria-expanded') === 'true' && button.getClientRects().length);
+    if (shouldOpen) toggle.click();
 
-    requestAnimationFrame(() => {
+    const focusSearch = () => {
       const fields = document.querySelectorAll(`${picker.wrapper} ${languagePicker} ${searchInput}`);
       [...fields].find(input => input.getClientRects().length)?.focus();
       scheduleUpdate();
-    });
+    };
+
+    if (otherPickerOpen) {
+      // Let Google's closing animation finish before opening the other picker.
+      pickerSwitchTimer = setTimeout(() => {
+        if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+        requestAnimationFrame(focusSearch);
+      }, 200);
+    } else {
+      requestAnimationFrame(focusSearch);
+    }
   }
 
   chrome.runtime.onMessage.addListener(message => {
