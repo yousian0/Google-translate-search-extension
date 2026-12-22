@@ -16,7 +16,9 @@
 
 ## 在 Chrome 安裝
 
-擴充套件僅支援 `https://translate.google.com/`。如果目前開的是 `translate.google.com.tw`，請改用 [Google 翻譯 .com 站（繁體中文）](https://translate.google.com/?hl=zh-TW)。
+支援 [Google 官方網域清單](https://www.google.com/supported_domains) 中 187 個網域的 HTTPS 翻譯子網域，包含國際站、台灣、香港、日本和英國等站點。所有路徑均可載入，包括多帳號路徑。實際可用性取決於各站是否提供 Google 翻譯網頁及語言搜尋欄。擴充功能不會在其他 Google 服務或一般網頁上執行。
+
+更新後請重新載入擴充功能，確認新增站點的存取提示，再重新整理原本的翻譯分頁。
 
 1. 若下載的是 ZIP，先將檔案解壓縮。
 2. 在 Chrome 網址列輸入 `chrome://extensions/`。
